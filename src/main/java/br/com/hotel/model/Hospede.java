@@ -48,4 +48,18 @@ public class Hospede {
     public String getTelefone() {
         return telefone;
     }
+
+    @Override
+    public String toString() {
+        // Nao expoe CPF e telefone completos (LGPD);
+        // exibe apenas o nome e o CPF mascarado.
+        return "Hospede{nome='" + nome + "', cpf='" + mascararCpf(cpf) + "'}";
+    }
+
+    private static String mascararCpf(String cpf) {
+        if (cpf == null || cpf.length() < 2) {
+            return "***";
+        }
+        return "***" + cpf.substring(cpf.length() - 2);
+    }
 }
