@@ -160,6 +160,8 @@ Foi utilizado **ChatGPT, modelo GPT-6 (OpenAI)**, como apoio **na Parte 1** do p
 
 
 
+Na contribuição de **Filipe Belmiro Jeremias** foi utilizado **Claude (Anthropic)** como apoio em: interpretação dos requisitos da Parte 1, planejamento da revisão de código (remoção do pacote `service` não utilizado e inclusão dos métodos `toString()` nas entidades), orientação sobre o fluxo de Git/Pull Request e revisão do texto do README. Todo o código foi lido, compilado e executado manualmente antes do commit, com conferência dos resultados.
+
 ## Integrantes e contribuições
 
 | Integrante | Contribuições |
