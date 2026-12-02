@@ -342,7 +342,7 @@ As extensões ilustram duas formas complementares de evolução de software: amp
 | --- | --- |
 | Tiago Fritzen Palácio | Extensão do padrão Decorator com a implementação de `LavanderiaDecorator`. |
 | Bruno Sebastião Tescke Martins | Extensão do padrão Builder com a inclusão de `tipoReserva`, novas validações e criação do Pull Request. |
-| Luiz Fillipy Vefago Binatti | Revisão e organização da documentação técnica, detalhamento das extensões do Builder e Decorator, documentação das regras de negócio, elaboração de exemplos de utilização e cenários de verificação, atualização das instruções de execução e consolidação das contribuições da equipe. |
+| Luiz Fillipy Vefago Binatti | Revisão e organização da documentação técnica e regras de negócio. |
 
 ### Repositórios da Etapa 2
 
