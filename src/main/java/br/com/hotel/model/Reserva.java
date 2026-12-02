@@ -1,15 +1,8 @@
-
 package br.com.hotel.model;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Representa uma reserva de hospedagem.
- *
- * Utiliza o padrão Builder para construir
- * objetos de forma organizada e validada.
- */
 public class Reserva {
 
     private final Hospede hospede;
@@ -17,14 +10,15 @@ public class Reserva {
     private final LocalDate dataEntrada;
     private final LocalDate dataSaida;
     private final int quantidadePessoas;
+    private final String tipoReserva;
 
-    // Construtor privado: a criação acontece pelo Builder.
     private Reserva(Builder builder) {
         this.hospede = builder.hospede;
         this.quarto = builder.quarto;
         this.dataEntrada = builder.dataEntrada;
         this.dataSaida = builder.dataSaida;
         this.quantidadePessoas = builder.quantidadePessoas;
+        this.tipoReserva = builder.tipoReserva;
     }
 
     public Hospede getHospede() {
@@ -47,9 +41,10 @@ public class Reserva {
         return quantidadePessoas;
     }
 
-    /**
-     * Calcula a quantidade de diárias da reserva.
-     */
+    public String getTipoReserva() {
+        return tipoReserva;
+    }
+
     public long getQuantidadeDiarias() {
         return ChronoUnit.DAYS.between(dataEntrada, dataSaida);
     }
@@ -61,12 +56,10 @@ public class Reserva {
                 + ", entrada=" + dataEntrada
                 + ", saida=" + dataSaida
                 + ", pessoas=" + quantidadePessoas
+                + ", tipo=" + tipoReserva 
                 + ", diarias=" + getQuantidadeDiarias() + "}";
     }
 
-    /**
-     * Builder responsável pela construção de reservas.
-     */
     public static class Builder {
 
         private Hospede hospede;
@@ -74,6 +67,7 @@ public class Reserva {
         private LocalDate dataEntrada;
         private LocalDate dataSaida;
         private int quantidadePessoas = 1;
+        private String tipoReserva;
 
         public Builder comHospede(Hospede hospede) {
             this.hospede = hospede;
@@ -99,34 +93,36 @@ public class Reserva {
             this.quantidadePessoas = quantidadePessoas;
             return this;
         }
+        
+        public Builder comTipoReserva(String tipoReserva) {
+            this.tipoReserva = tipoReserva;
+            return this;
+        }
 
-        /**
-         * Valida os campos e constrói a reserva.
-         */
         public Reserva build() {
 
             if (hospede == null || quarto == null) {
-                throw new IllegalStateException(
-                        "Hóspede e quarto são obrigatórios."
-                );
+                throw new IllegalStateException("Hóspede e quarto são obrigatórios.");
             }
 
             if (dataEntrada == null || dataSaida == null) {
-                throw new IllegalStateException(
-                        "As datas da reserva são obrigatórias."
-                );
+                throw new IllegalStateException("As datas da reserva são obrigatórias.");
             }
 
             if (!dataSaida.isAfter(dataEntrada)) {
-                throw new IllegalArgumentException(
-                        "A saída deve ser posterior à entrada."
-                );
+                throw new IllegalArgumentException("A saída deve ser posterior à entrada.");
             }
 
             if (quantidadePessoas <= 0) {
-                throw new IllegalArgumentException(
-                        "A quantidade de pessoas deve ser positiva."
-                );
+                throw new IllegalArgumentException("A quantidade de pessoas deve ser positiva.");
+            }
+
+            if (tipoReserva == null || tipoReserva.trim().isEmpty()) {
+                throw new IllegalArgumentException("O tipo de reserva não pode ser vazio.");
+            }
+
+            if ("Lua de mel".equalsIgnoreCase(tipoReserva) && quantidadePessoas != 2) {
+                throw new IllegalArgumentException("Uma reserva de Lua de mel exige exatamente 2 pessoas.");
             }
 
             return new Reserva(this);
