@@ -148,7 +148,7 @@ O repositório utiliza **Issues, branches, commits e Pull Requests** para regist
 - **Issues #4 e #6:** implementações iniciais de Factory Method e Strategy.
 - **Issue #8:** adequação do projeto aos padrões exigidos oficialmente.
 - **Issue #9:** implementação do Builder, integrada à branch principal.
-- **Issue #11:** implementação do Decorator e integração à classe `Main` (commit `93bee9c` na branch `feat/decorator-servicos`; integração à `main` ainda depende do Pull Request).
+- **Issue #11 / Pull Request #12:** implementação do Decorator, integração à classe `Main` e integração à branch principal concluída.
 
 **Registro da correção de rumo:** a primeira versão adotou Factory Method e Strategy. Após a conferência das orientações oficiais da atividade, essas implementações foram retiradas da versão atual, e o projeto foi refatorado para utilizar **Builder e Decorator**. O histórico dos commits e Pull Requests anteriores foi preservado para documentar a evolução do trabalho.
 
@@ -160,14 +160,14 @@ Foi utilizado **ChatGPT, modelo GPT-6 (OpenAI)**, como apoio **na Parte 1** do p
 
 
 
-Na contribuição de **Filipe Belmiro Jeremias** foi utilizado **Claude (Anthropic)** como apoio em: interpretação dos requisitos da Parte 1, planejamento da revisão de código (remoção do pacote `service` não utilizado e inclusão dos métodos `toString()` nas entidades), orientação sobre o fluxo de Git/Pull Request e revisão do texto do README. Todo o código foi lido, compilado e executado manualmente antes do commit, com conferência dos resultados.
+Na contribuição de **Filipe Belmiro ** foi utilizado **Claude (Anthropic)** como apoio em: interpretação dos requisitos da Parte 1, planejamento da revisão de código (remoção do pacote `service` não utilizado e inclusão dos métodos `toString()` nas entidades), orientação sobre o fluxo de Git/Pull Request e revisão do texto do README. Todo o código foi lido, compilado e executado manualmente antes do commit, com conferência dos resultados.
 ## Integrantes e contribuições
 
 ### Etapa 1 - Desenvolvimento do sistema de hotel
 
 | Integrante | Contribuições |
 |---|---|
-| Bruno Sabino | Configuração do projeto, organização do GitHub, implementação dos padrões Factory Method e Strategy, integração na Main, testes e documentação, com auxílio de IA declarado neste README. |
+| Bruno Sabino | Configuração do projeto, organização do GitHub, implementação dos padrões Builder e Decorator, integração na Main, testes manuais e documentação, com auxílio de IA declarado neste README. |
 | Filipe Belmiro | Remoção do pacote `service` não utilizado e adição do método `toString()` nas entidades `Hospede`, `Quarto` e `Reserva`, para facilitar a depuração. Uso de IA declarado e autorizado. |
 | Rafael Marques | Sem contribuições registradas nesta etapa. |
 
