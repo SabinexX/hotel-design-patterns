@@ -1,4 +1,3 @@
-
 package br.com.hotel;
 
 import br.com.hotel.model.Hospede;
@@ -9,6 +8,7 @@ import br.com.hotel.decorator.Hospedagem;
 import br.com.hotel.decorator.HospedagemBasica;
 import br.com.hotel.decorator.CafeDaManhaDecorator;
 import br.com.hotel.decorator.EstacionamentoDecorator;
+import br.com.hotel.decorator.LavanderiaDecorator;
 
 import java.time.LocalDate;
 
@@ -34,8 +34,7 @@ public class Main {
         Hospede hospede = new Hospede(
                 "João Silva",
                 "12345678900",
-                "(48) 99999-9999"
-        );
+                "(48) 99999-9999");
 
         // Define o quarto e o valor de sua diária.
         Quarto quarto = new Quarto(101, "Luxo", 300.00);
@@ -49,10 +48,12 @@ public class Main {
                 .comDataEntrada(LocalDate.of(2026, 12, 10))
                 .comDataSaida(LocalDate.of(2026, 12, 13))
                 .comQuantidadePessoas(2)
+                .comTipoReserva("Lua de mel") // <--- SUA ALTERAÇÃO AQUI
                 .build();
 
         System.out.println("\n===== RESERVA CRIADA (BUILDER) =====");
         System.out.println("Hóspede: " + reserva.getHospede().getNome());
+        System.out.println("Tipo de Reserva: " + reserva.getTipoReserva()); // <--- SEU PRINT AQUI
         System.out.println("Quarto: " + reserva.getQuarto().getNumero());
         System.out.println("Categoria: " + reserva.getQuarto().getCategoria());
         System.out.println("Entrada: " + reserva.getDataEntrada());
@@ -69,54 +70,53 @@ public class Main {
         System.out.println(hospedagem.getDescricao());
         System.out.printf(
                 "Total: R$ %.2f%n",
-                hospedagem.calcularCusto()
-        );
+                hospedagem.calcularCusto());
 
         // Adiciona café da manhã à hospedagem.
         hospedagem = new CafeDaManhaDecorator(
                 hospedagem,
-                reserva.getQuantidadeDiarias()
-        );
+                reserva.getQuantidadeDiarias());
 
         System.out.println("\n===== COM CAFÉ DA MANHÃ =====");
         System.out.println(hospedagem.getDescricao());
         System.out.printf(
                 "Total: R$ %.2f%n",
-                hospedagem.calcularCusto()
-        );
+                hospedagem.calcularCusto());
 
         // Adiciona estacionamento, preservando o café da manhã.
         hospedagem = new EstacionamentoDecorator(
                 hospedagem,
-                reserva.getQuantidadeDiarias()
-        );
+                reserva.getQuantidadeDiarias());
 
         System.out.println("\n===== COM TODOS OS ADICIONAIS =====");
         System.out.println(hospedagem.getDescricao());
         System.out.printf(
                 "Total: R$ %.2f%n",
-                hospedagem.calcularCusto()
-        );
+                hospedagem.calcularCusto());
 
+        // Adiciona lavanderia (ALTERAÇÃO DO SEU AMIGO)
+        hospedagem = new LavanderiaDecorator(
+                hospedagem,
+                reserva.getQuantidadeDiarias());
+
+        System.out.println("\n===== COM LAVANDERIA =====");
+        System.out.println(hospedagem.getDescricao());
+        System.out.printf(
+                "Total: R$ %.2f%n",
+                hospedagem.calcularCusto());
 
         // ===== 4. TESTE DE ESTACIONAMENTO ISOLADO =====
 
-        // Criamos uma nova hospedagem básica para garantir
-        // que o café da manhã não esteja incluído.
-        Hospedagem somenteEstacionamento =
-                new EstacionamentoDecorator(
-                        new HospedagemBasica(reserva),
-                        reserva.getQuantidadeDiarias()
-                );
+        Hospedagem somenteEstacionamento = new EstacionamentoDecorator(
+                new HospedagemBasica(reserva),
+                reserva.getQuantidadeDiarias());
 
         System.out.println("\n===== SOMENTE ESTACIONAMENTO =====");
         System.out.println(somenteEstacionamento.getDescricao());
 
         System.out.printf(
                 "Total: R$ %.2f%n",
-                somenteEstacionamento.calcularCusto()
-        );
-
+                somenteEstacionamento.calcularCusto());
 
         System.out.println("\nReserva finalizada com sucesso!");
     }

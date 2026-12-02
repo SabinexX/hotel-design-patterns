@@ -1,4 +1,3 @@
-
 package br.com.hotel.model;
 
 import java.time.LocalDate;
@@ -17,6 +16,7 @@ public class Reserva {
     private final LocalDate dataEntrada;
     private final LocalDate dataSaida;
     private final int quantidadePessoas;
+    private final String tipoReserva; // NOVO: Campo adicionado
 
     // Construtor privado: a criação acontece pelo Builder.
     private Reserva(Builder builder) {
@@ -25,6 +25,7 @@ public class Reserva {
         this.dataEntrada = builder.dataEntrada;
         this.dataSaida = builder.dataSaida;
         this.quantidadePessoas = builder.quantidadePessoas;
+        this.tipoReserva = builder.tipoReserva; // NOVO: Recebendo do Builder
     }
 
     public Hospede getHospede() {
@@ -47,6 +48,11 @@ public class Reserva {
         return quantidadePessoas;
     }
 
+    // NOVO: Getter do tipo de reserva
+    public String getTipoReserva() {
+        return tipoReserva;
+    }
+
     /**
      * Calcula a quantidade de diárias da reserva.
      */
@@ -61,6 +67,7 @@ public class Reserva {
                 + ", entrada=" + dataEntrada
                 + ", saida=" + dataSaida
                 + ", pessoas=" + quantidadePessoas
+                + ", tipo=" + tipoReserva // NOVO: Adicionado no toString
                 + ", diarias=" + getQuantidadeDiarias() + "}";
     }
 
@@ -74,6 +81,7 @@ public class Reserva {
         private LocalDate dataEntrada;
         private LocalDate dataSaida;
         private int quantidadePessoas = 1;
+        private String tipoReserva; // NOVO: Campo no Builder
 
         public Builder comHospede(Hospede hospede) {
             this.hospede = hospede;
@@ -100,33 +108,41 @@ public class Reserva {
             return this;
         }
 
+        // NOVO: Método fluente no Builder
+        public Builder comTipoReserva(String tipoReserva) {
+            this.tipoReserva = tipoReserva;
+            return this;
+        }
+
         /**
          * Valida os campos e constrói a reserva.
          */
         public Reserva build() {
 
             if (hospede == null || quarto == null) {
-                throw new IllegalStateException(
-                        "Hóspede e quarto são obrigatórios."
-                );
+                throw new IllegalStateException("Hóspede e quarto são obrigatórios.");
             }
 
             if (dataEntrada == null || dataSaida == null) {
-                throw new IllegalStateException(
-                        "As datas da reserva são obrigatórias."
-                );
+                throw new IllegalStateException("As datas da reserva são obrigatórias.");
             }
 
             if (!dataSaida.isAfter(dataEntrada)) {
-                throw new IllegalArgumentException(
-                        "A saída deve ser posterior à entrada."
-                );
+                throw new IllegalArgumentException("A saída deve ser posterior à entrada.");
             }
 
             if (quantidadePessoas <= 0) {
-                throw new IllegalArgumentException(
-                        "A quantidade de pessoas deve ser positiva."
-                );
+                throw new IllegalArgumentException("A quantidade de pessoas deve ser positiva.");
+            }
+
+            // NOVO: Validação 1 (Tipo não pode ser vazio)
+            if (tipoReserva == null || tipoReserva.trim().isEmpty()) {
+                throw new IllegalArgumentException("O tipo de reserva não pode ser vazio.");
+            }
+
+            // NOVO: Validação 2 (Regra de negócio - Lua de mel exige 2 pessoas)
+            if ("Lua de mel".equalsIgnoreCase(tipoReserva) && quantidadePessoas != 2) {
+                throw new IllegalArgumentException("Uma reserva de Lua de mel exige exatamente 2 pessoas.");
             }
 
             return new Reserva(this);
