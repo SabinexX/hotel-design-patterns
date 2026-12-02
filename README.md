@@ -161,14 +161,33 @@ Foi utilizado **ChatGPT, modelo GPT-6 (OpenAI)**, como apoio **na Parte 1** do p
 
 
 Na contribuição de **Filipe Belmiro Jeremias** foi utilizado **Claude (Anthropic)** como apoio em: interpretação dos requisitos da Parte 1, planejamento da revisão de código (remoção do pacote `service` não utilizado e inclusão dos métodos `toString()` nas entidades), orientação sobre o fluxo de Git/Pull Request e revisão do texto do README. Todo o código foi lido, compilado e executado manualmente antes do commit, com conferência dos resultados.
-
 ## Integrantes e contribuições
+
+### Etapa 1 - Desenvolvimento do sistema de hotel
 
 | Integrante | Contribuições |
 |---|---|
-| Bruno Sabino | Configuração do projeto, organização do GitHub, implementação dos padrões Builder e Decorator, integração na Main, testes e documentação, com auxílio de IA declarado neste README |
-| Filipe Belmiro | remoção do pacote 'service' não utilizado e adição de 'toString()', nas entidades do modelo ('Hospede, 'Quarto, 'Reserva') para facilitar a depuração. Uso de IA declarado e autorizado. |
-| Rafael Marques | Participação ainda pendente |
+| Bruno Sabino | Configuração do projeto, organização do GitHub, implementação dos padrões Factory Method e Strategy, integração na Main, testes e documentação, com auxílio de IA declarado neste README. |
+| Filipe Belmiro | Remoção do pacote `service` não utilizado e adição do método `toString()` nas entidades `Hospede`, `Quarto` e `Reserva`, para facilitar a depuração. Uso de IA declarado e autorizado. |
+| Rafael Marques | Sem contribuições registradas nesta etapa. |
 
-As contribuições individuais serão atualizadas conforme
-as atividades forem realizadas e registradas em commits.
+### Etapa 2 - Extensão do sistema de locação de veículos
+
+| Integrante | Contribuições |
+|---|---|
+| Bruno Sabino | Realização de testes manuais das novas funcionalidades, validação dos   cálculos das tarifas e dos adicionais, atualização do README, documentação dos resultados dos testes e auxílio aos demais integrantes durante reuniões em chamada de voz, contribuindo com discussões técnicas e resolução de dúvidas durante o desenvolvimento. |
+| Filipe Belmiro | Extensão do padrão Decorator por meio da implementação da classe `ProtecaoTotalDecorator`, adicionando a opção de proteção total ao sistema de locação de veículos. |
+| Rafael Marques | Extensão do padrão Strategy por meio da implementação das classes `TarifaProgressiva` e `TarifaPremium`. |
+
+### Repositórios da Etapa 2
+
+- [Repositório original](https://github.com/vitorbaschirotto10-debug/Aluguel_veiculos_patterns)
+- [Repositório com as contribuições da equipe](https://github.com/Ra-man/Aluguel_veiculos_patterns)
+
+As contribuições foram realizadas individualmente e de
+forma colaborativa, incluindo reuniões entre os integrantes
+para discussão, desenvolvimento e validação das funcionalidades.
+
+As alterações realizadas no código e na documentação podem
+ser verificadas pelo histórico de commits e Pull Requests
+dos respectivos repositórios.
